@@ -220,6 +220,7 @@ public class Shop {
 	 */
 	private void readInventory() {
 		this.setInventory(dao.getInventory());
+		this.showInventory();
 	}
 	
 	public boolean writeInventory() {
