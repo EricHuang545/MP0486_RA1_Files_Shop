@@ -104,39 +104,7 @@ public class DaoImplJDBC implements Dao {
 	@Override
 	public boolean writeInventory(ArrayList<Product> inventory) {
 		// TODO Auto-generated method stub
-		String query = "insert into historical_inventory "
-				+ "(id_product, name, wholesalerPrice, available, stock, created_at) " + "values (?, ?, ?, ?, ?, ?)";
-		PreparedStatement ps = null;
-		boolean ok = false;
-
-		// Mismo timestamp para todas las filas de esta exportación
-		Timestamp now = new Timestamp(System.currentTimeMillis());
-
-		connect();
-		try {
-			ps = connection.prepareStatement(query);
-			for (Product product : inventory) {
-				ps.setInt(1, product.getId());
-				ps.setString(2, product.getName());
-				ps.setDouble(3, product.getWholesalerPrice().getValue());
-				ps.setBoolean(4, product.isAvailable());
-				ps.setInt(5, product.getStock());
-				ps.setTimestamp(6, now);
-				ps.executeUpdate();
-			}
-			ok = true;
-		} catch (SQLException e) {
-			e.printStackTrace();
-		} finally {
-			try {
-				if (ps != null)
-					ps.close();
-			} catch (SQLException e) {
-				e.printStackTrace();
-			}
-			disconnect();
-		}
-		return ok;
+		return false;
 	}
 
 }
