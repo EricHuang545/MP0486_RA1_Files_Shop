@@ -139,4 +139,57 @@ public class DaoImplJDBC implements Dao {
 		return ok;
 	}
 
+	@Override
+	public void addProduct(Product product) {
+		// TODO Auto-generated method stub
+		String query = "insert into inventory (id, name, wholesalerPrice, available, stock) values (?, ?, ?, ?, ?)";
+		connect();
+		try (PreparedStatement ps = connection.prepareStatement(query)) {
+			ps.setInt(1, product.getId());
+			ps.setString(2, product.getName());
+			ps.setDouble(3, product.getWholesalerPrice().getValue());
+			ps.setBoolean(4, product.isAvailable());
+			ps.setInt(5, product.getStock());
+			ps.executeUpdate();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			disconnect();
+		}
+	}
+
+	@Override
+	public void updateProduct(Product product) {
+		// TODO Auto-generated method stub
+		String query = "update inventory set name = ?, wholesalerPrice = ?, available = ?, stock = ? where id = ?";
+		connect();
+		try (PreparedStatement ps = connection.prepareStatement(query)) {
+			ps.setString(1, product.getName());
+			ps.setDouble(2, product.getWholesalerPrice().getValue());
+			ps.setBoolean(3, product.isAvailable());
+			ps.setInt(4, product.getStock());
+			ps.setInt(5, product.getId());
+			ps.executeUpdate();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			disconnect();
+		}
+	}
+
+	@Override
+	public void deleteProduct(int productId) {
+		// TODO Auto-generated method stub
+		String query = "delete from inventory where id = ?";
+		connect();
+		try (PreparedStatement ps = connection.prepareStatement(query)) {
+			ps.setInt(1, productId);
+			ps.executeUpdate();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			disconnect();
+		}
+	}
+
 }

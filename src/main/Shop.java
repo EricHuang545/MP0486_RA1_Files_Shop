@@ -491,11 +491,26 @@ public class Shop {
 			System.out.println("No se pueden añadir más productos, se ha alcanzado el máximo de " + inventory.size());
 			return;
 		}
+		// id = el mayor id actual + 1, para no repetir ids de la tabla
+		int maxId = 0;
+		for (Product p : inventory) {
+			maxId = Math.max(maxId, p.getId());
+		}
+		product.setId(maxId + 1);
+
 		inventory.add(product);
 		numberProducts++;
+		dao.addProduct(product);
 	}
 	
-	
+	public void updateProduct(Product product) {
+		dao.updateProduct(product);
+	}
+
+	public void deleteProduct(Product product) {
+		inventory.remove(product);
+		dao.deleteProduct(product.getId());
+	}
 
 	/**
 	 * check if inventory is full or not
